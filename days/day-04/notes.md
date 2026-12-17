@@ -52,7 +52,7 @@ Both tags visible in the Docker Hub repository.
 **Screenshot 01 -- paste here** (browser, no commands):
 `https://hub.docker.com/r/premmokara/claimdesk/tags`
 
-![Docker Hub: v1 and v2 tags](screenshots/01-dockerhub-tags.png)
+> Paste Screenshot 01 here (on the GitHub web editor, paste or drag the image directly).
 
 ## Task 3 -- Deploy v1 on the class cluster
 
@@ -79,7 +79,7 @@ kubectl get pods -o wide
 kubectl get deploy claimdeploy -o yaml | grep image
 ```
 
-![v1 deployed: 2 pods Running, image premmokara/claimdesk:v1](screenshots/02-v1-deployed.png)
+> Paste Screenshot 02 here.
 
 **Screenshot 03 -- paste here** (claim created and retrieved, POST/GET round-trip):
 
@@ -90,7 +90,7 @@ curl -X POST http://$NODE_IP:30080/claims -H "Content-Type: application/json" \
 curl http://$NODE_IP:30080/claims
 ```
 
-![POST /claims then GET /claims over NodePort 30080](screenshots/03-v1-post-get.png)
+> Paste Screenshot 03 here.
 
 ## Task 4 -- Rolling update v1 -> v2
 
@@ -127,7 +127,7 @@ kubectl rollout status deployment/claimdeploy
 kubectl get rs
 ```
 
-![Rolling update: rollout status + ReplicaSet generations](screenshots/04-rolling-update.png)
+> Paste Screenshot 04 here.
 
 **Screenshot 05 -- paste here** (v2 behaviour, lowercase descriptions):
 
@@ -135,7 +135,7 @@ kubectl get rs
 curl http://$NODE_IP:30080/claims
 ```
 
-![v2: GET /claims returns lowercase descriptions](screenshots/05-v2-lowercase.png)
+> Paste Screenshot 05 here.
 
 ## Task 5 -- Rollback v2 -> v1 (simulated defect)
 
@@ -172,7 +172,7 @@ kubectl get deploy claimdeploy -o yaml | grep image
 curl http://$NODE_IP:30080/claims        # original case is back
 ```
 
-![Rollback: revision history, undo, v1 image, original-case claims](screenshots/06-rollback.png)
+> Paste Screenshot 06 here.
 
 ## Task 6 -- Manual scaling
 
@@ -215,7 +215,7 @@ kubectl scale deployment claimdeploy --replicas=5
 kubectl get pods -l app=claimdeploy -o wide
 ```
 
-![Scale-up: 5 pods Running](screenshots/07-scale-up-5.png)
+> Paste Screenshot 07 here.
 
 **Screenshot 08 -- paste here** (traffic served across the 5 replicas):
 
@@ -223,7 +223,7 @@ kubectl get pods -l app=claimdeploy -o wide
 for i in 1 2 3 4 5; do curl -s http://$NODE_IP:30080/info; echo; done
 ```
 
-![/info loop: load balancing across pods](screenshots/08-info-loop.png)
+> Paste Screenshot 08 here.
 
 **Screenshot 09 -- paste here** (scale down 5 -> 1):
 
@@ -233,7 +233,7 @@ kubectl get pods -l app=claimdeploy -w        # watch the 4 pods Terminating
 curl http://$NODE_IP:30080/health
 ```
 
-![Scale-down: pods Terminating, survivor remains, health OK](screenshots/09-scale-down-1.png)
+> Paste Screenshot 09 here.
 
 ## Task 7 -- Self-healing
 
@@ -279,7 +279,7 @@ kubectl delete pod $POD
 kubectl get pods -l app=claimdeploy -o wide    # new pod: different name, fresh age, new IP
 ```
 
-![Self-healing 1: deleted pod replaced by a new pod](screenshots/10-pod-replacement.png)
+> Paste Screenshot 10 here.
 
 **Screenshot 11 -- paste here** (container crash -> automatic restart):
 
@@ -290,7 +290,7 @@ kubectl get pods -l app=claimdeploy -o wide    # RESTARTS incremented on the cra
 curl http://$NODE_IP:30080/health
 ```
 
-![Self-healing 2: RESTARTS increment and recovery after /admin/crash](screenshots/11-crash-restart.png)
+> Paste Screenshot 11 here.
 
 ## Key learnings
 
@@ -306,19 +306,19 @@ curl http://$NODE_IP:30080/health
 
 ## Remaining checks (submission)
 
-Save every screenshot into `days/day-04/screenshots/` with the exact filenames referenced
-above, so the image links resolve in GitHub:
+Screenshots are pasted directly in this file (no image files are stored in the repo).
+On github.com, open this file with the pencil (Edit), click at each
+"Screenshot N -- paste here" marker, and paste or drag the image into the editor --
+GitHub uploads it to its own CDN and inserts the markdown link automatically.
 
-- [ ] `screenshots/01-dockerhub-tags.png` -- Docker Hub tags page with v1 + v2
-- [ ] `screenshots/02-v1-deployed.png` -- 2 Running pods + image line `:v1`
-- [ ] `screenshots/03-v1-post-get.png` -- POST then GET round-trip
-- [ ] `screenshots/04-rolling-update.png` -- rollout status + RS list during v1 -> v2
-- [ ] `screenshots/05-v2-lowercase.png` -- v2 `GET /claims` with lowercase descriptions
-- [ ] `screenshots/06-rollback.png` -- revision history, undo, v1 image, original-case claims
-- [ ] `screenshots/07-scale-up-5.png` -- 5 pods Running
-- [ ] `screenshots/08-info-loop.png` -- `/info` loop across 5 replicas
-- [ ] `screenshots/09-scale-down-1.png` -- Terminating pods, survivor, health OK
-- [ ] `screenshots/10-pod-replacement.png` -- deleted pod replaced by a new pod
-- [ ] `screenshots/11-crash-restart.png` -- RESTARTS increment + recovery after `/admin/crash`
-- [ ] Commit `days/day-04/` (notes + screenshots) and the v2 code change in
-      `claims-app/app/main.py` to the fork
+- [ ] Screenshot 01 -- Docker Hub tags page with v1 + v2
+- [ ] Screenshot 02 -- v1 deployment: 2 Running pods + image line `:v1`
+- [ ] Screenshot 03 -- POST then GET round-trip on NodePort 30080
+- [ ] Screenshot 04 -- rolling update: rollout status + RS list (v1 -> v2)
+- [ ] Screenshot 05 -- v2 `GET /claims` with lowercase descriptions
+- [ ] Screenshot 06 -- rollback: revision history, undo, v1 image, original-case claims
+- [ ] Screenshot 07 -- scale-up: 5 pods Running
+- [ ] Screenshot 08 -- `/info` loop across 5 replicas
+- [ ] Screenshot 09 -- scale-down: Terminating pods, survivor, health OK
+- [ ] Screenshot 10 -- deleted pod replaced by a new pod
+- [ ] Screenshot 11 -- RESTARTS increment + recovery after `/admin/crash`
