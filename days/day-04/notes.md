@@ -49,10 +49,8 @@ and pushed v2. Result:
 
 Both tags visible in the Docker Hub repository.
 
-**Screenshot 01 -- paste here** (browser, no commands):
-`https://hub.docker.com/r/premmokara/claimdesk/tags`
+<img width="1896" height="550" alt="Screenshot 2026-12-17 162516" src="https://github.com/user-attachments/assets/eca6a257-4364-46b0-a1a9-19dbe2ac389f" />
 
-> Paste Screenshot 01 here (on the GitHub web editor, paste or drag the image directly).
 
 ## Task 3 -- Deploy v1 on the class cluster
 
@@ -72,14 +70,13 @@ Verified over the NodePort:
 - `GET /claims` returned ids 1 and 2 -- existing claim records accessible
 - `kubectl get pods -o wide` showed 2 x `1/1 Running` on kworker
 
-**Screenshot 02 -- paste here** (v1 deployed, 2 replicas):
+<img width="1886" height="250" alt="image" src="https://github.com/user-attachments/assets/0f2aa440-336c-499a-b568-2eecf9cf9aac" />
+
 
 ```bash
 kubectl get pods -o wide
 kubectl get deploy claimdeploy -o yaml | grep image
 ```
-
-> Paste Screenshot 02 here.
 
 **Screenshot 03 -- paste here** (claim created and retrieved, POST/GET round-trip):
 
@@ -90,7 +87,8 @@ curl -X POST http://$NODE_IP:30080/claims -H "Content-Type: application/json" \
 curl http://$NODE_IP:30080/claims
 ```
 
-> Paste Screenshot 03 here.
+<img width="1896" height="190" alt="image" src="https://github.com/user-attachments/assets/da9aeb2a-2b0a-468a-9605-df5e77cb3b0b" />
+
 
 ## Task 4 -- Rolling update v1 -> v2
 
@@ -127,7 +125,8 @@ kubectl rollout status deployment/claimdeploy
 kubectl get rs
 ```
 
-> Paste Screenshot 04 here.
+<img width="1802" height="428" alt="image" src="https://github.com/user-attachments/assets/ab5c64ed-1d2e-4c5a-b1f2-6237b49a6cf9" />
+
 
 **Screenshot 05 -- paste here** (v2 behaviour, lowercase descriptions):
 
@@ -135,7 +134,8 @@ kubectl get rs
 curl http://$NODE_IP:30080/claims
 ```
 
-> Paste Screenshot 05 here.
+<img width="1897" height="122" alt="image" src="https://github.com/user-attachments/assets/7afc4f18-3fa7-4fc3-9fc5-115c72dbfb7a" />
+
 
 ## Task 5 -- Rollback v2 -> v1 (simulated defect)
 
@@ -172,7 +172,8 @@ kubectl get deploy claimdeploy -o yaml | grep image
 curl http://$NODE_IP:30080/claims        # original case is back
 ```
 
-> Paste Screenshot 06 here.
+<img width="1917" height="475" alt="image" src="https://github.com/user-attachments/assets/2ab6fb7f-5d87-4c09-9df2-b727f3719604" />
+
 
 ## Task 6 -- Manual scaling
 
@@ -215,7 +216,8 @@ kubectl scale deployment claimdeploy --replicas=5
 kubectl get pods -l app=claimdeploy -o wide
 ```
 
-> Paste Screenshot 07 here.
+<img width="1892" height="180" alt="image" src="https://github.com/user-attachments/assets/13564892-a04b-4fea-8fea-49d79c4fcc8e" />
+
 
 **Screenshot 08 -- paste here** (traffic served across the 5 replicas):
 
@@ -223,7 +225,8 @@ kubectl get pods -l app=claimdeploy -o wide
 for i in 1 2 3 4 5; do curl -s http://$NODE_IP:30080/info; echo; done
 ```
 
-> Paste Screenshot 08 here.
+<img width="1217" height="130" alt="image" src="https://github.com/user-attachments/assets/a4429fa7-5631-40e3-9f4e-0a151746ccfb" />
+
 
 **Screenshot 09 -- paste here** (scale down 5 -> 1):
 
@@ -233,7 +236,8 @@ kubectl get pods -l app=claimdeploy -w        # watch the 4 pods Terminating
 curl http://$NODE_IP:30080/health
 ```
 
-> Paste Screenshot 09 here.
+<img width="1387" height="578" alt="image" src="https://github.com/user-attachments/assets/452f6808-abfd-4362-8a11-4a4301ecd12f" />
+
 
 ## Task 7 -- Self-healing
 
@@ -279,7 +283,8 @@ kubectl delete pod $POD
 kubectl get pods -l app=claimdeploy -o wide    # new pod: different name, fresh age, new IP
 ```
 
-> Paste Screenshot 10 here.
+<img width="1701" height="223" alt="image" src="https://github.com/user-attachments/assets/6e15b901-0306-4eee-beb0-f50b8042ccd5" />
+
 
 **Screenshot 11 -- paste here** (container crash -> automatic restart):
 
@@ -290,7 +295,8 @@ kubectl get pods -l app=claimdeploy -o wide    # RESTARTS incremented on the cra
 curl http://$NODE_IP:30080/health
 ```
 
-> Paste Screenshot 11 here.
+<img width="1562" height="326" alt="image" src="https://github.com/user-attachments/assets/be071296-f83e-44f0-a367-09ad5251ab31" />
+
 
 ## Key learnings
 
