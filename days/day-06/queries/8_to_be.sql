@@ -18,9 +18,9 @@ marked AS (
     SELECT
         *,
         CASE
-            WHEN step = '____' THEN true                                        -- TODO 1: the retyping step, spelled exactly as in query 7
+            WHEN step = 'Data entry' THEN true                                        -- TODO 1: the retyping step, spelled exactly as in query 7
             WHEN step IN ('Supervisor approval', 'Sent back by supervisor')
-                 AND amount_inr <= ____ THEN true                              -- TODO 2: the limit, in rupees, no commas
+                 AND amount_inr <= 100000 THEN true                              -- TODO 2: the limit, in rupees, no commas
             ELSE false
         END AS removed
     FROM steps

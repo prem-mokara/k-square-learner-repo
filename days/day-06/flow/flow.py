@@ -29,13 +29,13 @@ SUPERVISOR_LIMIT_INR = 100000
 ALLOWED_MOVES = [
     ("Received",             "Documents incomplete", ("code", "AI")),
     ("Received",             "Ready for assessment", ("code", "AI")),
-    ("Documents incomplete", "Ready for assessment", ("____",)),     # TODO 1: who moves it when the missing document arrives?
-    ("Ready for assessment", "Approved",             ("____",)),     # TODO 2: who approves a claim of Rs 1 lakh or less?
+    ("Documents incomplete", "Ready for assessment", ("code",)),     # TODO 1: who moves it when the missing document arrives?
+    ("Ready for assessment", "Approved",             ("person",)),     # TODO 2: who approves a claim of Rs 1 lakh or less?
     ("Ready for assessment", "Awaiting supervisor",  ("code",)),
     ("Ready for assessment", "Rejected",             ("person",)),
     ("Awaiting supervisor",  "Approved",             ("person",)),
-    ("Awaiting supervisor",  "Ready for assessment", ("____",)),     # TODO 3: who sends a claim back?
-    ("Approved",             "Paid",                 ("____",)),     # TODO 4: who moves it when Finance confirms the payment?
+    ("Awaiting supervisor",  "Ready for assessment", ("person",)),     # TODO 3: who sends a claim back?
+    ("Approved",             "Paid",                 ("code",)),     # TODO 4: who moves it when Finance confirms the payment?
 ]
 
 
@@ -60,9 +60,11 @@ def can_move(from_state, to_state, who, amount_inr):
     # Rule 3: a big claim may not skip the supervisor.
     if from_state == "Ready for assessment" and to_state == "Approved" and amount_inr > SUPERVISOR_LIMIT_INR:
         return False, "above Rs 1 lakh: it must go to the supervisor first"
-
+    
     # Rule 4 (TODO 5): a small claim must never wait for the supervisor.
     # Copy Rule 3 above and change it: if the move is from "Ready for assessment" to "Awaiting supervisor"
     # and the amount is Rs 1,00,000 or less (amount_inr <= SUPERVISOR_LIMIT_INR), return False with a reason.
+    if from_state == "Ready for assessment" and to_state == "Awaiting supervisor" and amount_inr <= SUPERVISOR_LIMIT_INR:
+        return False, "Rs 1 lakh or less: does not need supervisor review"
 
     return True, "allowed"

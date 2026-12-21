@@ -9,7 +9,7 @@ WITH steps AS (
         step,
         started_at,
         ended_at,
-        LAG(ended_at) OVER (PARTITION BY ____ ORDER BY started_at) AS previous_step_ended   -- TODO: group the rows by what?
+        LAG(ended_at) OVER (PARTITION BY claim_id ORDER BY started_at) AS previous_step_ended   -- TODO: group the rows by what?
     FROM log
 )
 SELECT
