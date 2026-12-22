@@ -18,9 +18,14 @@ Three lines, one for each screen. Add your three screenshots to the same folder.
 - **Screen 2 — AI summary:** the AI's one-line summary labelled "AI draft: please check", the amount claimed next to the amount on the bill ("not found" if the bill amount is missing, highlighted if they differ), and the **Points for the handler** in their own titled box right under the amount check.
 - **Screen 3 — Decision:** only the buttons the claim's status and amount allow — for example, C-1204 (above Rs 1,00,000) offers "Approve and send to supervisor" and never a plain Approve, while C-1210 (documents incomplete) offers no approval button at all.
 
-_[Screenshot 1: Inbox — add later]_
-_[Screenshot 2: AI summary — add later]_
-_[Screenshot 3: Decision — add later]_
+<img width="1917" height="986" alt="Screenshot 2026-12-22 145556" src="https://github.com/user-attachments/assets/6fdb4172-a7d5-4a34-8147-4c587d17950a" />
+<img width="1902" height="926" alt="Screenshot 2026-12-22 145704" src="https://github.com/user-attachments/assets/d4404137-a32e-42ef-803e-34f68f619b3f" />
+<img width="1892" height="922" alt="Screenshot 2026-12-22 145726" src="https://github.com/user-attachments/assets/53b43d3f-2004-4b7e-aae2-59499bf2a522" />
+
+<img width="1895" height="942" alt="Screenshot 2026-12-22 145800" src="https://github.com/user-attachments/assets/dd95af1b-74aa-4599-b99c-8b3da9fda2c1" />
+
+<img width="1905" height="922" alt="Screenshot 2026-12-22 145816" src="https://github.com/user-attachments/assets/af9bc225-7ac9-4c40-af45-a695dcd82ce9" />
+
 
 > _Check these three lines against your actual build and correct any detail that differs._
 
