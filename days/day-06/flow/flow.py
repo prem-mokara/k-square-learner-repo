@@ -60,11 +60,11 @@ def can_move(from_state, to_state, who, amount_inr):
     # Rule 3: a big claim may not skip the supervisor.
     if from_state == "Ready for assessment" and to_state == "Approved" and amount_inr > SUPERVISOR_LIMIT_INR:
         return False, "above Rs 1 lakh: it must go to the supervisor first"
-
+    
     # Rule 4 (TODO 5): a small claim must never wait for the supervisor.
     # Copy Rule 3 above and change it: if the move is from "Ready for assessment" to "Awaiting supervisor"
     # and the amount is Rs 1,00,000 or less (amount_inr <= SUPERVISOR_LIMIT_INR), return False with a reason.
     if from_state == "Ready for assessment" and to_state == "Awaiting supervisor" and amount_inr <= SUPERVISOR_LIMIT_INR:
-        return False, "Rs 1 lakh or less: the handler decides, no supervisor needed"
+        return False, "Rs 1 lakh or less: does not need supervisor review"
 
     return True, "allowed"

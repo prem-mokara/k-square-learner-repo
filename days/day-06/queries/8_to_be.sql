@@ -3,6 +3,7 @@
 --   Change 2: claims of Rs 1 lakh or less skip the supervisor (so the supervisor cannot send them back either).
 -- This is a rough estimate, not a promise. We take out the work of a removed step AND the wait
 -- before it, so it assumes that wait goes away too. That is the best case: say so to the COO.
+-- Fill in the two blanks, save with Ctrl + S, then run it.
 
 WITH steps AS (
     SELECT
@@ -17,9 +18,9 @@ marked AS (
     SELECT
         *,
         CASE
-            WHEN step = 'Data entry' THEN true
+            WHEN step = 'Data entry' THEN true                                        -- TODO 1: the retyping step, spelled exactly as in query 7
             WHEN step IN ('Supervisor approval', 'Sent back by supervisor')
-                 AND amount_inr <= 100000 THEN true
+                 AND amount_inr <= 100000 THEN true                              -- TODO 2: the limit, in rupees, no commas
             ELSE false
         END AS removed
     FROM steps

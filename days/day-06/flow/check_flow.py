@@ -21,7 +21,7 @@ TESTS = [
     ("Approved",             "Paid",                 "code",   80000,  True),
     ("Approved",             "Paid",                 "AI",     80000,  False),
     ("Received",             "Paid",                 "code",   5000,   False),
-
+    ("Documents incomplete", "Approved", "person", 50000, False),
     # YOUR TEST: add one line here for the move that must never happen (Job 2).
     ("Ready for assessment", "Paid",                 "person", 50000,  False),
 ]
