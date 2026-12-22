@@ -1,3 +1,5 @@
+You are a Senior React Developer.
+
 Build a clickable prototype of a web app in React. It is a rough version to test an idea with one user, not a finished product.
 
 WHO IT IS FOR
@@ -7,17 +9,19 @@ WHAT SHE WANTS TO DO
 Pick the right claim, understand it quickly, check it, and decide.
 
 THE THREE SCREENS
-1. Claims inbox. A list of all claims: claim number, customer, type, amount, hours waiting, status. Show first the claims that ____. Claims with missing documents go in a separate group below, with the name of the missing document. Claims waiting for the supervisor, and decided claims, go in their own groups below that. Clicking a claim opens screen 2.
-2. AI summary. Show the AI's one-line summary, the missing documents and the points for the handler. Label it "AI draft: please check". Always show ____. If there is no bill amount, write "not found". If the two amounts differ, highlight it. A button "Go to decision" opens screen 3.
+1. Claims inbox. A list of all claims: claim number, customer, type, amount, hours waiting, status. Show first the claims that have all documents matching, amount matching and has maximum wait period. Claims with missing documents go in a separate group below, with the name of the missing document. Claims waiting for the supervisor, and decided claims, go in their own groups below that. Clicking a claim opens screen 2.
+2. AI summary. Show the AI's one-line summary, the missing documents and the points for the handler. Label it "AI draft: please check". Always show amount claimed and amount in the bill side by side along with the documents. If there is no bill amount, write "not found". If the two amounts differ, highlight it. A button "Go to decision" opens screen 3.
 3. Decision. Show only the buttons allowed for the claim's status (see the rules).
 
 THE RULES (a claim's status decides the buttons)
 - Documents incomplete: only "Ask customer for the missing document" and "Document received". "Document received" moves the claim to Ready for assessment.
 - Ready for assessment, amount claimed up to Rs 1,00,000: "Approve" and "Reject". Approve moves the claim to Approved. Reject needs a reason, and moves the claim to Rejected.
-- Ready for assessment, amount claimed above Rs 1,00,000: the Approve button must ____.
+- Ready for assessment, amount claimed above Rs 1,00,000: the Approve button must be "Approve and send to Supervisor".
 - Awaiting supervisor: say that Prakash, the supervisor, decides. Buttons "Approve" and "Send back". Approve moves the claim to Approved. Send back needs a reason, and moves the claim to Ready for assessment.
 - Approved or Rejected: no buttons. Say "Payment by Finance: not built yet" on approved claims.
 - The AI never approves, rejects or pays.
+
+Include documentation for all the code for me to understand it after it was generated.  Also include what the code is doing and why it is doing like that.
 
 HOW IT SHOULD LOOK
 - Plain and easy to read, with large text and one main colour.
